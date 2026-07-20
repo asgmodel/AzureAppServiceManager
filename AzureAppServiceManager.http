@@ -1,0 +1,61 @@
+@host = https://localhost:7180
+@apiKey = CHANGE-THIS-TO-A-LONG-RANDOM-SECRET
+@appName = wasmai-demo-app
+
+### Health
+GET {{host}}/health
+
+### List Web Apps
+GET {{host}}/api/azure/web-apps
+X-API-Key: {{apiKey}}
+
+### Get Web App
+GET {{host}}/api/azure/web-apps/{{appName}}
+X-API-Key: {{apiKey}}
+
+### Create Web App
+POST {{host}}/api/azure/web-apps
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "{{appName}}",
+  "location": "uaenorth",
+  "appServicePlanResourceId": "/subscriptions/SUBSCRIPTION_ID/resourceGroups/RESOURCE_GROUP/providers/Microsoft.Web/serverfarms/APP_SERVICE_PLAN",
+  "httpsOnly": true,
+  "enabled": true,
+  "tags": {
+    "environment": "development",
+    "managedBy": "AzureAppServiceManager"
+  }
+}
+
+### Update Web App
+PATCH {{host}}/api/azure/web-apps/{{appName}}
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "httpsOnly": true,
+  "enabled": true,
+  "tags": {
+    "environment": "staging"
+  }
+}
+
+### Start
+POST {{host}}/api/azure/web-apps/{{appName}}/start
+X-API-Key: {{apiKey}}
+
+### Stop
+POST {{host}}/api/azure/web-apps/{{appName}}/stop
+X-API-Key: {{apiKey}}
+
+### Restart
+POST {{host}}/api/azure/web-apps/{{appName}}/restart
+X-API-Key: {{apiKey}}
+
+### Delete - confirmation header is mandatory
+DELETE {{host}}/api/azure/web-apps/{{appName}}
+X-API-Key: {{apiKey}}
+X-Confirm-Resource: {{appName}}
